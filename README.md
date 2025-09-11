@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FloatChat - AI-Powered Ocean Data Discovery
 
-## Getting Started
+A modern, aquatic-themed frontend prototype for conversational AI interface that enables intuitive exploration of ARGO oceanographic data.
 
-First, run the development server:
+## 🌊 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Modern Aquatic Design**: Immersive ocean-themed UI with fluid animations
+- **Responsive Layout**: Works seamlessly on desktop and mobile devices
+- **GSAP Animations**: Smooth, marine-inspired animations and transitions
+- **Component Architecture**: Modular React components for scalability
+
+## 🚀 Tech Stack
+
+- **Framework**: Next.js 15 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Animations**: GSAP (GreenSock Animation Platform)
+- **UI Components**: Custom React components
+
+## 📁 Project Structure
+
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx           # Landing page (Hero Section)
+│   ├── chatbot/           # Chatbot interface page
+│   └── globals.css        # Global styles and animations
+├── components/            # React components
+│   ├── HeroSection.tsx    # Main landing page component
+│   ├── ChatbotUI.tsx      # Chat interface component
+│   ├── CesiumMap.tsx      # 3D map component
+│   └── Common/            # Reusable UI components
+├── utils/                 # Utility functions
+└── config/                # App configuration
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎨 Design Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Hero Section
+- **Header**: Logo, navigation, and auth buttons with aquatic gradient
+- **Main Video**: Full-width ocean waves background with overlay
+- **Title Animation**: Fluid "FloatChat" title with marine-inspired effects
+- **Values Band**: Three core values (Accuracy, Efficiency, Freely)
+- **Feature Cards**: Alternating layout with smooth scroll animations
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Color Palette
+- **Primary**: Ocean blues (#1e40af, #0369a1)
+- **Secondary**: Teals (#14b8a6, #0d9488)
+- **Accents**: Light blues and aqua tones
+- **Gradients**: Multi-layered oceanic gradients
 
-## Learn More
+## 🛠️ Setup Instructions
 
-To learn more about Next.js, take a look at the following resources:
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Add Ocean Video**:
+   - Download a high-quality ocean waves video
+   - Name it `ocean-waves.mp4`
+   - Place in `/public` directory
+   - See `/public/video-placeholder.md` for details
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Run Development Server**:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+4. **Build for Production**:
+   ```bash
+   npm run build
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎯 Navigation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Home (`/`)**: Landing page with hero section
+- **Chatbot (`/chatbot`)**: Main chat interface (to be implemented)
+
+## 🌊 Animations
+
+The project uses GSAP for smooth, marine-themed animations:
+- Title fade-in with scaling effect
+- Subtitle slide-up animation
+- Feature cards scroll-triggered animations
+- Floating bubble effects
+- Wave pattern backgrounds
+
+## 📱 Responsive Design
+
+- Mobile-first approach
+- Fluid typography and spacing
+- Adaptive layouts for all screen sizes
+- Touch-friendly interactions
+
+## 🔧 Future Enhancements
+
+- Backend integration for AI chat functionality
+- CesiumJS 3D globe integration
+- Real ARGO data visualization
+- User authentication system
+- Advanced data querying features
+
+## 📄 License
+
+This project is created for educational and prototype purposes.

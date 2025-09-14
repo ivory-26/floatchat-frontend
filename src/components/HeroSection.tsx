@@ -4,13 +4,14 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
-import { MessageCircle, Globe, BarChart3, Search, ArrowRight, Waves } from 'lucide-react';
+import { MessageCircle, Globe, BarChart3, Search, ArrowRight, Waves, Play } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const HeroSection = () => {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
+  const demoButtonRef = useRef<HTMLDivElement>(null);
   const featureCardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const headerLogoRef = useRef<HTMLDivElement>(null);
   const headerButtonsRef = useRef<HTMLDivElement>(null);
@@ -21,8 +22,9 @@ const HeroSection = () => {
       return;
     }
 
-    // Set initial state - hide title and subtitle completely
+    // Set initial state - hide title, subtitle, and demo button completely
     gsap.set([titleRef.current, subtitleRef.current], { opacity: 0, y: 40, scale: 0.95 });
+    gsap.set(demoButtonRef.current, { opacity: 0, y: 20 });
     
     // Set initial header state - subtle and light
     gsap.set([headerLogoRef.current, headerButtonsRef.current], { 
@@ -66,6 +68,18 @@ const HeroSection = () => {
       delay: 4, // After title is fully visible
       stagger: 0.1
     });
+    
+    // Demo button animation - appears after subtitle is fully visible
+    const demoButtonAnimation = gsap.fromTo(demoButtonRef.current,
+      { opacity: 0, y: 20 },
+      { 
+        opacity: 1, 
+        y: 0,
+        duration: 1,
+        ease: "power2.out",
+        delay: 4.7 // After subtitle is fully visible (3.2 + 1.5)
+      }
+    );
 
     // Feature cards animation - refined entrance
     featureCardsRef.current.forEach((card, index) => {
@@ -94,6 +108,7 @@ const HeroSection = () => {
       titleAnimation.kill();
       subtitleAnimation.kill();
       headerAnimation.kill();
+      demoButtonAnimation.kill();
     };
   }, []);
 
@@ -185,6 +200,15 @@ const HeroSection = () => {
           >
             Elevate ocean data exploration through intelligent&nbsp;conversation
           </p>
+          <div ref={demoButtonRef} className="mt-10 flex justify-center opacity-0">
+            <Link 
+              href="/demo"
+              className="inline-flex items-center px-7 py-3 bg-white/50 backdrop-blur-md text-slate-900 rounded-lg hover:bg-white/70 transition-all duration-200 font-medium shadow-sm group"
+            >
+              <Play className="mr-2 w-5 h-5 text-slate-700" />
+              Watch Demo
+            </Link>
+          </div>
         </div>
 
         {/* Seamless transition gradient */}

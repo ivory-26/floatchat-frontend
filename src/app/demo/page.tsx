@@ -3,6 +3,11 @@
 import { useState, useRef, useEffect } from "react";
 import { Play, Pause, Maximize, Minimize, Waves } from "lucide-react";
 import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "FloatChat: Demo | Connect with the waves",
+};
 
 const DemoPage = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
